@@ -1,0 +1,7 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#102A43"/>
+  <path d="M100 390V180L256 80l156 100v210h-70V220l-86-55-86 55v170z" fill="#D4AF37"/>
+  <path d="M195 390V275h122v115" fill="none" stroke="#FFFFFF" stroke-width="24"/>
+  <text x="256" y="455" text-anchor="middle" font-size="42" font-family="Arial" font-weight="bold" fill="#FFFFFF">ASW</text>
+</svg>
