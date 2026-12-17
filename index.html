@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="Find trusted construction professionals and request services with AS Wambai Construction Connect.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>AS Wambai Construction Connect</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AS Wambai Construction Connect home">
+      <span class="brand-mark">AS</span>
+      <span><strong>AS WAMBAI</strong><small>CONSTRUCTION CONNECT</small></span>
+    </a>
+    <span class="location-pill">Abuja launch</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BUILDING CONNECTIONS. BUILDING THE FUTURE.</p>
+      <h1>Find the right professional for your next project.</h1>
+      <p>Connect with construction workers, artisans and service providers across Nigeria.</p>
+      <div class="hero-actions">
+        <button class="button gold" data-go="client">Request a service</button>
+        <button class="button outline-light" data-go="worker">Join as a worker</button>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-view="home">Home</button>
+      <button class="tab" data-view="client">Request service</button>
+      <button class="tab" data-view="worker">Worker application</button>
+      <button class="tab" data-view="admin">Owner review</button>
+    </nav>
+
+    <section id="home" class="view active">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">OUR MARKETPLACE</p><h2>Explore services</h2></div>
+        <span class="muted">Starting in Abuja</span>
+      </div>
+      <div id="categories" class="category-grid"></div>
+      <div class="notice">
+        <strong>For skilled professionals</strong>
+        <p>Apply to join the network. Every worker application is reviewed before the worker can appear to clients.</p>
+        <button class="button navy" data-go="worker">Apply to join</button>
+      </div>
+    </section>
+
+    <section id="client" class="view">
+      <p class="eyebrow dark">CLIENT PORTAL</p><h2>Request a construction service</h2>
+      <p class="muted">Tell us what you need. The pilot team can follow up to match you with suitable professionals.</p>
+      <form id="jobForm" class="form-card">
+        <label>Your name<input name="name" required autocomplete="name" placeholder="Full name"></label>
+        <label>Phone number<input name="phone" required inputmode="tel" placeholder="08012345678"></label>
+        <label>Service needed<select name="service" id="jobService" required></select></label>
+        <label>Project location<input name="location" required value="Abuja" placeholder="Area, city and state"></label>
+        <label>Describe the work<textarea name="description" rows="4" required placeholder="Describe the job, size, materials or timeline..."></textarea></label>
+        <button class="button gold" type="submit">Save demo request</button>
+        <p class="small muted">Prototype only: this saves a sample request on this device. It does not notify workers or send your details to the company.</p>
+      </form>
+      <div id="jobMessage" class="message" role="status"></div>
+    </section>
+
+    <section id="worker" class="view">
+      <p class="eyebrow dark">WORKER PORTAL</p><h2>Apply as a professional</h2>
+      <p class="muted">Submit your details, experience and work evidence. Owner approval is required before you can receive jobs.</p>
+      <form id="workerForm" class="form-card">
+        <label>Full name<input name="name" required autocomplete="name" placeholder="Full name"></label>
+        <label>Phone number<input name="phone" required inputmode="tel" placeholder="08012345678"></label>
+        <label>Trade / service<select name="trade" id="workerTrade" required></select></label>
+        <label>Working location<input name="location" required value="Abuja" placeholder="Area, city and state"></label>
+        <label>Years of experience<select name="experience" required><option value="">Choose experience</option><option>Below 1 year</option><option>1–2 years</option><option>3–5 years</option><option>6–10 years</option><option>Over 10 years</option></select></label>
+        <label>Short description of your experience<textarea name="bio" rows="3" required placeholder="Tell clients about your skills and experience"></textarea></label>
+        <label>Work photos<input name="photos" type="file" accept="image/*" multiple></label>
+        <label>Certificate (where applicable)<input name="certificate" type="file" accept="image/*,.pdf"></label>
+        <p class="small muted">Do not upload identity documents or sensitive information in this demo. Actual secure file upload will be added after the backend is connected.</p>
+        <label class="check"><input type="checkbox" name="conduct" required> I agree to provide honest information and follow professional conduct rules.</label>
+        <button class="button gold" type="submit">Save demo application</button>
+        <p class="small muted">Prototype only: files are not uploaded. Application details stay in this browser on this device.</p>
+      </form>
+      <div id="workerMessage" class="message" role="status"></div>
+    </section>
+
+    <section id="admin" class="view">
+      <p class="eyebrow dark">PRIVATE OWNER AREA — DEMO</p><h2>Worker approval desk</h2>
+      <div class="warning"><strong>Security notice</strong><p>This is a local demonstration, not a secure admin login. Do not use it to approve real workers or store real personal information.</p></div>
+      <div class="stats" id="stats"></div>
+      <div class="section-heading"><h3>Applications</h3><button class="button small-button outline" id="clearDemo">Clear demo data</button></div>
+      <div id="applications" class="stack"></div>
+      <div class="section-heading"><h3>Demo job requests</h3></div>
+      <div id="jobs" class="stack"></div>
+    </section>
+  </main>
+
+  <footer><strong>AS WAMBAI CONSTRUCTION CONNECT</strong><span>Connecting skills with opportunities.</span><small>Abuja pilot • Nigeria expansion planned</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
