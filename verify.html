@@ -1,15 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AS Wambai ID Verification</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 25px 15px;
+      padding: 20px;
       font-family: Arial, sans-serif;
       background: #edf2f7;
       color: #172b45;
@@ -27,20 +26,38 @@
       color: white;
       padding: 28px 20px;
       text-align: center;
-      border-bottom: 4px solid #c9a44c;
+      border-bottom: 5px solid #c9a44c;
     }
     header h2 { margin: 0 0 8px; }
-    header p { margin: 0; font-size: 13px; }
     main { padding: 25px; }
-    .status {
-      padding: 13px;
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
       border-radius: 8px;
-      background: #fff4d6;
-      color: #805b00;
+      font-size: 16px;
+      margin: 10px 0;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #10243b;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .status {
+      padding: 14px;
+      border-radius: 8px;
       text-align: center;
       font-weight: bold;
-      margin-bottom: 22px;
+      margin: 15px 0;
+      background: #eee;
     }
+    .active { background: #e2f5e9; color: #176b36; }
+    .inactive { background: #fff0d9; color: #805000; }
     .detail {
       padding: 13px 0;
       border-bottom: 1px solid #e5eaf0;
@@ -50,69 +67,137 @@
       color: #68788b;
       margin-bottom: 5px;
     }
-    .detail strong { font-size: 15px; }
+    .detail strong { font-size: 16px; }
+    #message { text-align: center; margin-top: 15px; }
     footer {
       text-align: center;
       padding: 18px;
       background: #f5f7fa;
-      font-size: 12px;
       color: #68788b;
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <header>
-      <h2>AS WAMBAI</h2>
-      <p>CONSTRUCTION AND FABRICATION WORKS NG LTD</p>
-      <p>OFFICIAL ID VERIFICATION</p>
-    </header>
+<div class="card">
+  <header>
+    <h2>AS WAMBAI</h2>
+    <p>CONSTRUCTION AND FABRICATION WORKS NG LTD</p>
+    <p>OFFICIAL ID VERIFICATION</p>
+  </header>
 
-    <main>
-      <div class="status">
-        PENDING OFFICIAL VERIFICATION
+  <main>
+    <h3>Verify Company ID</h3>
+    <input id="companyId" placeholder="Enter company ID"
+           aria-label="Company ID">
+    <button id="verifyButton">Verify ID</button>
+    <p id="message">Checking verification system...</p>
+    <div id="result"></div>
+  </main>
+
+  <footer>AS WAMBAI CONSTRUCTION CONNECT</footer>
+</div>
+
+<script type="module">
+  import { createClient } from
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+  const SUPABASE_URL =
+    "https://yibthlggmnqgzdqmxwhq.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_Zy7VHR8OfQuSQwJvBNxM1g_oOBhkCgC";
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const input = document.getElementById("companyId");
+  const message = document.getElementById("message");
+  const result = document.getElementById("result");
+  const button = document.getElementById("verifyButton");
+
+  function showDetails(record) {
+    const active = record.status === "active";
+
+    result.innerHTML = `
+      <div class="status ${active ? "active" : "inactive"}">
+        ${active ? "ACTIVE COMPANY ID" :
+          "ID STATUS: " + record.status.toUpperCase()}
       </div>
-
       <div class="detail">
-        <small>Full Name</small>
-        <strong>Abdulmalik S. Wambai</strong>
+        <small>Employee Name</small>
+        <strong>${escapeText(record.employee_name)}</strong>
       </div>
-
+      <div class="detail">
+        <small>Company ID</small>
+        <strong>${escapeText(record.company_id)}</strong>
+      </div>
       <div class="detail">
         <small>Position</small>
-        <strong>Managing Director / CEO</strong>
+        <strong>${escapeText(record.job_title)}</strong>
       </div>
-
-      <div class="detail">
-        <small>Company ID Number</small>
-        <strong>ASW-CEO-001</strong>
-      </div>
-
-      <div class="detail">
-        <small>Main Office</small>
-        <strong>Next Cash and Carry, Kado, Abuja, Nigeria</strong>
-      </div>
-
       <div class="detail">
         <small>Branch Office</small>
-        <strong>Gwada, Niger State, Nigeria</strong>
+        <strong>${escapeText(record.branch_office || "Not specified")}</strong>
       </div>
+    `;
+  }
 
-      <div class="detail">
-        <small>Phone</small>
-        <strong>+234 (0) 907 066 6556</strong>
-      </div>
+  function escapeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
 
-      <div class="detail">
-        <small>Email</small>
-        <strong>abdulmalikmsabdulmalikms@gmail.com</strong>
-      </div>
-    </main>
+  async function verifyId() {
+    const id = input.value.trim();
+    result.innerHTML = "";
 
-    <footer>
-      AS WAMBAI CONSTRUCTION CONNECT<br>
-      Company identity information page.
-    </footer>
-  </div>
+    if (!id) {
+      message.textContent = "Please enter a company ID.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Checking company records...";
+
+    try {
+      const { data, error } = await supabase.rpc(
+        "verify_company_id",
+        { p_company_id: id }
+      );
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        message.textContent = "No matching company ID was found.";
+      } else {
+        message.textContent = "Verification result:";
+        showDetails(data[0]);
+      }
+    } catch (error) {
+      console.error(error);
+      message.textContent =
+        "Verification service unavailable. Please try again later.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.addEventListener("click", verifyId);
+
+  const params = new URLSearchParams(window.location.search);
+  const scannedId = params.get("id");
+
+  if (scannedId) {
+    input.value = scannedId;
+    verifyId();
+  } else {
+    message.textContent = "Enter a company ID to verify.";
+  }
+</script>
 </body>
 </html>
