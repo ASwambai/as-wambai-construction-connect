@@ -51,8 +51,66 @@
     </section>
 
     <section id="worker" class="view">
-      <p class="eyebrow dark">WORKER PORTAL</p><h2>Apply as a professional</h2>
-      <p class="muted">Submit your details, experience and work evidence. Owner approval is required before you can receive jobs.</p>
+  <p class="eyebrow dark">WORKER REGISTRATION</p>
+  <h2>Join our construction network</h2>
+
+  <form id="workerForm" class="form-card">
+    <label>Full name
+      <input name="name" required placeholder="Your full name">
+    </label>
+
+    <label>Email address
+      <input name="email" type="email" required placeholder="Your email">
+    </label>
+
+    <label>Phone number
+      <input name="phone" required placeholder="08012345678">
+    </label>
+
+    <label>Password
+      <input name="password" type="password" minlength="8" required placeholder="Create a password">
+    </label>
+
+    <label>Your trade
+      <select name="trade" id="workerTrade" required></select>
+    </label>
+
+    <label>Working location
+      <input name="location" required value="Abuja">
+    </label>
+
+    <label>Years of experience
+      <select name="experience" required>
+        <option value="">Select experience</option>
+        <option value="1">Less than 1 year</option>
+        <option value="2-5">2–5 years</option>
+        <option value="6-10">6–10 years</option>
+        <option value="10+">More than 10 years</option>
+      </select>
+    </label>
+
+    <label>About your work
+      <textarea name="bio" rows="4" required></textarea>
+    </label>
+
+    <label>Work photos
+      <input name="photos" type="file" accept="image/*" multiple>
+    </label>
+
+    <label>Certificates
+      <input name="certificate" type="file" accept="image/*,.pdf">
+    </label>
+
+    <label>
+      <input name="conduct" type="checkbox" required>
+      I agree to professional conduct and verification.
+    </label>
+
+    <button class="button gold" type="submit">Register as a worker</button>
+  </form>
+
+  <div id="workerMessage" class="message" role="status"></div>
+    </section>
       <form id="workerForm" class="form-card">
         <label>Full name<input name="name" required autocomplete="name" placeholder="Full name"></label>
         <label>Phone number<input name="phone" required inputmode="tel" placeholder="08012345678"></label>
