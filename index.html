@@ -85,7 +85,35 @@
       <div id="workerMessage" class="message" role="status"></div>
     </section>
 
-    <section id="admin" class="view">
+    <section id="client" class="view">
+  <p class="eyebrow dark">CLIENT PORTAL</p>
+  <h2>Request a construction service</h2>
+  <form id="jobForm" class="form-card">
+    <label>Your name
+      <input name="name" required placeholder="Full name">
+    </label>
+    <label>Email address
+      <input name="email" type="email" required placeholder="Your email">
+    </label>
+    <label>Phone number
+      <input name="phone" required placeholder="08012345678">
+    </label>
+    <label>Password
+      <input name="password" type="password" minlength="8" required placeholder="Create a password">
+    </label>
+    <label>Service needed
+      <select name="service" id="jobService" required></select>
+    </label>
+    <label>Project location
+      <input name="location" required value="Abuja">
+    </label>
+    <label>Describe the work
+      <textarea name="description" rows="4" required></textarea>
+    </label>
+    <button class="button gold" type="submit">Register and request service</button>
+  </form>
+  <div id="jobMessage" class="message" role="status"></div>
+</section>
       <p class="eyebrow dark">PRIVATE OWNER AREA — DEMO</p><h2>Worker approval desk</h2>
       <div class="warning"><strong>Security notice</strong><p>This is a local demonstration, not a secure admin login. Do not use it to approve real workers or store real personal information.</p></div>
       <div class="stats" id="stats"></div>
