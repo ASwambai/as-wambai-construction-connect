@@ -3,7 +3,14 @@ const SUPABASE_KEY = "sb_publishable_Zy7VHR8OfQuSQwJvBNxM1g_oOBhkCgC";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  {
+    auth: {
+      autoRefreshToken: true,
+      persistSession: true,
+      detectSessionInUrl: true
+    }
+  }
 );
 
 const SERVICES = [
@@ -252,8 +259,14 @@ $("#clearDemo").addEventListener("click", () => {
 
 renderAdmin();
 
-submitPendingRegistration().catch(error => {
-  console.error("Registration recovery error:", error);
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    try {
+      await submitPendingRegistration();
+    } catch (error) {
+      console.error("Registration recovery error:", error);
+    }
+  }
 });
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
