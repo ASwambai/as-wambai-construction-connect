@@ -1,3 +1,6 @@
+const SUPABASE_URL = "https://yibthlggmnqgzdqmxwhq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Zy7VHR8OfQuSQwJvBNxM1g_oOBhkCgC";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const SERVICES=["Building Construction","Welding & Fabrication","Electrical Services","Plumbing","Carpentry","Painting & POP","Tiling","Cleaning Services","Landscaping","Repairs & Maintenance","Architecture & Engineering"];
 const icons=["🏗️","🛠️","⚡","🚰","🪚","🎨","🧱","🧹","🌿","🔧","📐"];
 const $=s=>document.querySelector(s);
