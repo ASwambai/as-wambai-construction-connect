@@ -10,3 +10,10 @@ main{max-width:1040px;margin:auto;padding:22px 18px 48px}.hero{background:var(--
 .tabs .tab {
   margin: 0;
 }
+.tabs {
+  gap: 12px !important;
+}
+
+.tabs .tab {
+  margin: 0 6px 10px 0 !important;
+}
