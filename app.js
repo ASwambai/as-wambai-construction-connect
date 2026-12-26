@@ -162,7 +162,7 @@ async function registerAccount(form, type) {
   const { data, error } = await supabaseClient.auth.signUp({
     email,
     password,
-    options: {
+    options: {emailRedirectTo: "https://aswambai-construction-connect.netlify.app/",
       data: {
         full_name: f.get("name"),
         phone: f.get("phone"),
